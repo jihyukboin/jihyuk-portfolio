@@ -20,7 +20,7 @@ export const profile = {
   ]
 } as const;
 
-export type ProjectLink = {
+type ProjectLink = {
   href: string;
   icon?: 'appStore' | 'googlePlay' | 'web';
   label: string;
@@ -305,7 +305,7 @@ export const projects: Project[] = [
   }
 ];
 
-export type SkillGroup = {
+type SkillGroup = {
   category: string;
   items: string[];
   summary: string;
