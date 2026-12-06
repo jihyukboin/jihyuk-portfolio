@@ -9,8 +9,6 @@ export const subHeadingClass =
   'text-[clamp(1.1875rem,2vw,1.625rem)] leading-[1.35] tracking-[-0.04em] text-[#191f28] [font-weight:720]';
 export const textLinkClass = 'w-max transition-colors hover:text-[#1b64da]';
 export const bulletListClass = 'grid content-start gap-[7px]';
-export const bulletItemClass =
-  "relative pl-[18px] before:absolute before:left-[2px] before:text-black before:content-['•']";
 
 // 회색 라운딩 카드 (프로젝트 설명·기술·자격증·어학 공통)
 export const cardClass = 'rounded-2xl bg-[#f2f4f6]';

@@ -4,7 +4,7 @@ import { faqs, formats, superDocs } from '@/lib/super-docs';
 import { DocumentPreview } from './document-preview';
 import { FeatureTabs } from './feature-tabs';
 
-export function DownloadLink() {
+function DownloadLink() {
   return (
     <a
       href={superDocs.downloadUrl}

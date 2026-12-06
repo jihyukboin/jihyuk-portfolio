@@ -16,7 +16,7 @@ export const questionSchema = z.object({
 });
 
 export type QuestionInput = z.infer<typeof questionSchema>;
-export type ChatTurn = {
+type ChatTurn = {
   id: string;
   question: string;
   answer: string | null;
