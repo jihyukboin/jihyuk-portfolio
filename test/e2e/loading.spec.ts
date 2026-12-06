@@ -65,38 +65,24 @@ test('Google Analytics는 페이지 load가 끝난 뒤 초기화하고 로드한
   ]);
 });
 
-test('홈 폰트 전송량을 줄이고 서브셋 밖의 한글도 필요할 때 로드한다', async ({
-  page
-}) => {
-  await page.goto('/');
-  await page.evaluate(() => document.fonts.ready);
-  const fonts = await page.evaluate(() =>
-    performance
-      .getEntriesByType('resource')
-      .filter((entry) => entry.name.includes('.woff2'))
-      .map((entry) => (entry as PerformanceResourceTiming).encodedBodySize)
-  );
-  expect(fonts.length).toBe(1);
-  expect(fonts[0]).toBeLessThan(150_000);
+for (const pathname of ['/', '/super-docs', '/maybe-tomorrow']) {
+  test(`${pathname} 페이지는 시스템 폰트를 쓰고 웹폰트를 요청하지 않는다`, async ({
+    page
+  }) => {
+    const fontRequests: string[] = [];
+    page.on('request', (request) => {
+      if (request.resourceType() === 'font') fontRequests.push(request.url());
+    });
 
-  await page.getByRole('textbox', { name: '채팅 메시지' }).fill('힣');
-  await expect
-    .poll(() =>
-      page.evaluate(
-        () =>
-          performance
-            .getEntriesByType('resource')
-            .filter((entry) => entry.name.includes('.woff2')).length
-      )
-    )
-    .toBeGreaterThan(1);
-  await page.evaluate(() => document.fonts.ready);
-  expect(
-    await page.evaluate(() =>
-      document.fonts.check('16px "Pretendard Variable"', '힣')
-    )
-  ).toBe(true);
-});
+    await page.goto(pathname);
+    await expect(page.locator('main')).toHaveCSS(
+      'font-family',
+      'system-ui, sans-serif'
+    );
+    await page.evaluate(() => document.fonts.ready);
+    expect(fontRequests).toEqual([]);
+  });
+}
 
 test('Markdown 코드는 답변이 생길 때 로드하고 로드 후 마지막 답변으로 스크롤한다', async ({
   page

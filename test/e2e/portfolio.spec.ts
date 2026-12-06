@@ -5,7 +5,7 @@ test('홈의 메타데이터와 공개 정보 경로가 유지된다', async ({
   request
 }) => {
   await page.goto('/');
-  await expect(page).toHaveTitle('DX 엔지니어 정지혁 포트폴리오');
+  await expect(page).toHaveTitle('정지혁 포트폴리오');
   const siteUrl = (
     process.env.NEXT_PUBLIC_SITE_URL ?? 'http://localhost:3007'
   ).replace(/\/+$/, '');

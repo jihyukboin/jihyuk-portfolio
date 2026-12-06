@@ -133,7 +133,7 @@ npm run db:migrate
 npm run db:studio
 ```
 
-`npm run dev`, `npm start`, standalone 서버는 Next.js의 `src/instrumentation.ts`에서 요청 처리 전에 DB 연결과 미적용 마이그레이션을 실행합니다. MySQL이 아직 준비되지 않았으면 연결을 최대 10회 시도합니다. 인증 오류나 마이그레이션 실패 시 서버 시작을 중단합니다. 같은 DB에서 동시에 시작할 때는 MySQL 잠금으로 마이그레이션 실행을 직렬화합니다. 이력은 `__drizzle_migrations` 테이블에 기록하므로 재시작해도 같은 SQL을 다시 실행하지 않습니다.
+개발 서버와 standalone 서버는 Next.js의 `src/instrumentation.ts`에서 요청 처리 전에 DB 연결과 미적용 마이그레이션을 실행합니다. MySQL이 아직 준비되지 않았으면 연결을 최대 10회 시도합니다. 인증 오류나 마이그레이션 실패 시 서버 시작을 중단합니다. 같은 DB에서 동시에 시작할 때는 MySQL 잠금으로 마이그레이션 실행을 직렬화합니다. 이력은 `__drizzle_migrations` 테이블에 기록하므로 재시작해도 같은 SQL을 다시 실행하지 않습니다.
 
 `DATABASE_URL`이 없는 경우에는 현재 정적 포트폴리오와 CI 미리보기를 위해 DB 초기화만 생략합니다. DB 접근 함수와 수동 `db:migrate` 명령은 환경 변수가 없으면 실패합니다. `next build`에서는 DB 연결을 요구하지 않습니다. 빌드 후 마이그레이션 폴더를 standalone 결과물에 복사하므로 배포 시 `.next/standalone` 전체를 포함해야 합니다. 운영 DB 연결 정보와 계정 준비는 별도 적용해야 합니다.
 
@@ -162,7 +162,7 @@ npm run test:chat
 
 ### 3. 검증과 빌드
 
-TypeScript 7.0.2와 Next.js 16.4.4를 사용합니다. Next.js의 기본 CLI 타입 검사로 빌드하며, 린트는 Oxlint와 oxlint-tsgolint가 담당합니다. React Hooks·Next.js·접근성·타입 기반 규칙을 검사하고 포맷은 Prettier로 검사합니다. 기존 ESLint 규칙과 완전히 같지는 않으며 GitHub Actions YAML 전용 린트는 포함하지 않습니다.
+TypeScript 7.0.2와 Next.js 16.5.0를 사용합니다. Next.js의 기본 CLI 타입 검사로 빌드하며, 린트는 Oxlint와 oxlint-tsgolint가 담당합니다. React Hooks·Next.js·접근성·타입 기반 규칙을 검사하고 포맷은 Prettier로 검사합니다. 기존 ESLint 규칙과 완전히 같지는 않으며 GitHub Actions YAML 전용 린트는 포함하지 않습니다.
 
 린트 예외는 Node 테스트 러너의 Promise 관리, 표의 키보드 스크롤, 채팅 영역 클릭 시 입력창으로 포커스를 옮기는 보조 동작에 한정합니다. 시맨틱 태그 선호 규칙은 기존 ARIA 구조를 허용하도록 끕니다.
 
@@ -203,17 +203,7 @@ npm run test:e2e
 
 ## 폰트와 초기 로딩
 
-홈과 Super Docs는 Pretendard 1.3.9의 공통 문자 서브셋을 먼저 사용합니다. `src`의 TypeScript·TSX·Markdown에 포함된 문자와 ASCII를 모아 가변 굵기를 유지하며, 그 밖의 글자는 기존 동적 서브셋에서 필요한 부분만 내려받습니다. 내일할까는 시스템 본문 폰트와 기존 Pretendard 헤더를 유지합니다. 폰트 CSS는 각 경로에서 가져오고, `globals.css`의 Tailwind 클래스 탐색은 `src`로 한정합니다.
-
-공통 폰트 파일은 저장소에 포함되어 있어 일반 빌드에는 Python이 필요하지 않습니다. 본문 수정 후 폰트 최적화를 갱신하려면 다음 명령을 실행합니다. 갱신 전에도 새 글자는 기존 동적 서브셋으로 표시됩니다.
-
-```bash
-python3 -m venv /tmp/portfolio-font-tools
-/tmp/portfolio-font-tools/bin/pip install 'fonttools[woff]==4.68.0'
-curl --fail --location --output /tmp/pretendard-variable-1.3.9.woff2 \
-  https://raw.githubusercontent.com/orioncactus/pretendard/v1.3.9/packages/pretendard/dist/web/variable/woff2/PretendardVariable.woff2
-/tmp/portfolio-font-tools/bin/python scripts/subset-font.py /tmp/pretendard-variable-1.3.9.woff2
-```
+모든 페이지는 시스템 기본 글꼴(`system-ui`, `sans-serif`)을 사용합니다. 채팅 답변의 코드는 시스템 고정폭 글꼴로 표시합니다.
 
 채팅 Markdown 렌더러와 전용 CSS는 답변이 표시될 때 불러옵니다. 프로젝트 스토리 Markdown은 기존처럼 서버에서 렌더링합니다. Google Analytics 초기화와 외부 스크립트는 `lazyOnload`로 페이지의 `load` 이벤트 이후 브라우저 유휴 시간에 실행합니다.
 
