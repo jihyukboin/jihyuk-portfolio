@@ -13,7 +13,7 @@ import {
   bulletListClass,
   cardClass,
   projectLabelClass,
-  subHeadingClass
+  cardTitleClass
 } from './portfolio-styles';
 
 export async function ProjectCard({
@@ -40,7 +40,7 @@ export async function ProjectCard({
     <article
       id={id}
       aria-labelledby={headingId}
-      className="relative grid grid-cols-1 scroll-mt-0 content-start gap-[14px] pt-[clamp(40px,5vw,56px)] text-[19px] font-normal not-italic leading-[30px] tracking-[-0.6px] text-[#000000] first-of-type:pt-0"
+      className="relative grid grid-cols-1 scroll-mt-0 content-start gap-[14px] pt-[clamp(40px,5vw,56px)] type-body text-[#000000] first-of-type:pt-0"
     >
       {project.legacyAnchorId && (
         <span
@@ -62,7 +62,7 @@ export async function ProjectCard({
             />
           </div>
           <div className="min-w-0">
-            <h3 id={headingId} className={subHeadingClass}>
+            <h3 id={headingId} className={cardTitleClass}>
               {project.title} ({formatProjectPeriod(project)})
             </h3>
           </div>
@@ -83,7 +83,7 @@ export async function ProjectCard({
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label={`${project.title} ${label} (새 창)`}
-                className="inline-flex min-h-8 shrink-0 items-center gap-1.5 whitespace-nowrap rounded-full bg-[#f2f4f6] px-3 py-1.5 text-[13px] font-semibold leading-5 tracking-normal text-[#4e5968] no-underline transition-colors hover:bg-[#e5e8eb] hover:text-[#191f28] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#3182f6]"
+                className="inline-flex min-h-8 shrink-0 items-center gap-1.5 whitespace-nowrap rounded-full bg-[#f2f4f6] px-3 py-1.5 type-label text-[#4e5968] no-underline transition-colors hover:bg-[#e5e8eb] hover:text-[#191f28] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#3182f6]"
               >
                 {link.icon === 'web' ? (
                   <Globe aria-hidden="true" className="size-4 shrink-0" />

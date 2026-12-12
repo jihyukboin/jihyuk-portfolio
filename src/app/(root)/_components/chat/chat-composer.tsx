@@ -213,7 +213,7 @@ export function ChatComposer() {
             </div>
             <div
               ref={messagesRef}
-              className={`${styles.input} flex min-h-0 flex-1 flex-col gap-6 overflow-y-auto px-5 pt-14 pb-5`}
+              className={`${styles.input} flex min-h-0 flex-1 flex-col gap-6 type-body-sm overflow-y-auto px-5 pt-14 pb-5`}
             >
               {messages.map(
                 (
@@ -278,7 +278,7 @@ export function ChatComposer() {
                 )
               )}
               {chat.data?.quotaReached && (
-                <div role="status" className="text-sm text-[#4e5968]">
+                <div role="status" className="type-caption text-[#4e5968]">
                   <p>{QUOTA_MESSAGE}</p>
                   <p className="mt-2 text-xs">
                     다음 이용 가능:{' '}
@@ -287,7 +287,7 @@ export function ChatComposer() {
                 </div>
               )}
               {(storageError || chat.errorMessage) && (
-                <div className="text-sm text-[#4e5968]">
+                <div className="type-caption text-[#4e5968]">
                   <p role="alert">{storageError ?? chat.errorMessage}</p>
                   {!storageError && (
                     <button

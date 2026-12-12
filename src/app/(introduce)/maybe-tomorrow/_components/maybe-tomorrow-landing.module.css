@@ -138,7 +138,6 @@
 }
 
 .sectionSub {
-  font-size: 1.05rem;
   color: var(--mt-muted);
   margin: 0;
 }
@@ -298,7 +297,6 @@
 }
 
 .featureDesc {
-  font-size: 0.98rem;
   color: var(--mt-muted);
   margin: 0;
 }
@@ -352,7 +350,6 @@
 .splitNote {
   margin: 1.5rem 0 0;
   color: var(--mt-muted);
-  font-size: 1rem;
 }
 
 /* ---------- Final CTA ---------- */

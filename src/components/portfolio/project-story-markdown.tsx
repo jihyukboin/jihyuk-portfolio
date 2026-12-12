@@ -9,8 +9,8 @@ export function ProjectStoryMarkdown({ children }: { children: string }) {
         remarkPlugins={[remarkGfm]}
         skipHtml
         components={{
-          h1: ({ children }) => <h5>{children}</h5>,
-          h2: ({ children }) => <h6>{children}</h6>
+          h1: ({ children }) => <h5 className="type-heading-3">{children}</h5>,
+          h2: ({ children }) => <h6 className="type-heading-3">{children}</h6>
         }}
       >
         {children}

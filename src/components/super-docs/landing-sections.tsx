@@ -153,7 +153,7 @@ export function WorkflowSection() {
         >
           Mac에 익숙한 문서 작업
         </h2>
-        <div className="mt-6 space-y-4 text-base leading-relaxed text-neutral-400">
+        <div className="mt-6 space-y-4 type-body-sm text-neutral-400">
           <p>
             여러 문서를 각각의 창에서 열고, 시스템 파일 선택창과 익숙한 단축키로
             작업하세요. 문서를 열고 편집하고 저장하는 데 인터넷 연결이 필요하지
@@ -304,9 +304,7 @@ export function InstallSection() {
                 0{index + 1}
               </span>
               <h3 className="mt-4 text-lg font-medium">{step.title}</h3>
-              <p className="mt-2 text-sm leading-relaxed text-neutral-400">
-                {step.body}
-              </p>
+              <p className="mt-2 type-body-sm text-neutral-400">{step.body}</p>
             </li>
           ))}
         </ol>
@@ -341,7 +339,7 @@ export function FaqSection() {
                   +
                 </span>
               </summary>
-              <p className="mt-3 pr-6 text-sm sm:text-base leading-relaxed text-neutral-400">
+              <p className="mt-3 pr-6 type-body-sm text-neutral-400">
                 {answer}
               </p>
             </details>
@@ -372,7 +370,7 @@ export function DownloadSection() {
         >
           문서 작업을 더 가볍게
         </h2>
-        <p className="mx-auto mt-3 max-w-lg text-sm sm:text-base text-neutral-400">
+        <p className="mx-auto mt-3 max-w-lg type-body-sm text-neutral-400">
           한글 문서부터 Word 문서까지.
           <br />
           무료 오픈소스 Super Docs로 시작하세요.

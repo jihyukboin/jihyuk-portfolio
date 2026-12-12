@@ -72,10 +72,10 @@ export function PortfolioSectionNav({
             key={item.href}
             href={item.href}
             aria-current={active ? 'location' : undefined}
-            className={`group relative flex h-full min-w-0 items-center justify-center whitespace-nowrap text-[1.0625rem] leading-6 no-underline transition-colors duration-200 focus-visible:outline-none ${
+            className={`group relative flex h-full min-w-0 items-center justify-center whitespace-nowrap type-body leading-6 no-underline transition-colors duration-200 focus-visible:outline-none ${
               active
-                ? 'text-[#191f28] [font-weight:650]'
-                : 'text-[#596575] [font-weight:500] hover:text-[#4e5968]'
+                ? 'text-[#191f28] font-semibold'
+                : 'text-[#596575] font-medium hover:text-[#4e5968]'
             }`}
           >
             {/* hover·focus 시 은은한 배경 */}

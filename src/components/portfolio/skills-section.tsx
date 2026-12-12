@@ -28,7 +28,7 @@ export function SkillsSection() {
               {group.items.map((item) => (
                 <li
                   key={item}
-                  className="rounded-lg bg-white px-2.5 py-1 text-sm leading-5 text-[#333d4b] [font-weight:600]"
+                  className="rounded-lg bg-white px-2.5 py-1 type-label text-[#333d4b]"
                 >
                   {item}
                 </li>

@@ -40,7 +40,7 @@ export function ProjectStory({
             aria-expanded={expanded}
             aria-controls={contentId}
             onClick={() => setExpanded(!expanded)}
-            className={`${blueCtaClass} h-10 gap-2 px-4 text-[15px] leading-5`}
+            className={`${blueCtaClass} h-10 gap-2 px-4`}
           >
             <span className="truncate">
               {expanded ? '접기' : `${title} 자세한 스토리 더보기`}
