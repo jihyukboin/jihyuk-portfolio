@@ -19,7 +19,7 @@ export function ProfileSection() {
         quality={90}
         loading="eager"
       />
-      <div className="grid gap-[15px] text-[clamp(1rem,1.4vw,1.25rem)] leading-[1.45] text-[#191f28] [font-weight:620]">
+      <div className="grid gap-[15px] type-body-sm md:text-lg font-medium text-[#191f28]">
         <address className="grid gap-[15px] not-italic">
           <a
             className={`${textLinkClass} inline-flex items-center gap-2`}

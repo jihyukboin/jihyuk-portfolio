@@ -158,7 +158,7 @@ export function MaybeTomorrowLanding() {
           <div className={styles.sectionInner}>
             <div className={styles.sectionHead}>
               <h2 className={styles.sectionTitle}>이런 분께 딱이에요</h2>
-              <p className={styles.sectionSub}>
+              <p className={`type-body ${styles.sectionSub}`}>
                 ‘내일할까’는 미루는 당신을 위해 만들어졌어요.
               </p>
             </div>
@@ -182,7 +182,9 @@ export function MaybeTomorrowLanding() {
               <h2 className={styles.sectionTitle}>
                 오늘 못 한 일, 손가락 한 번이면 깔끔하게 내일로
               </h2>
-              <p className={styles.sectionSub}>세 번이면 충분해요.</p>
+              <p className={`type-body ${styles.sectionSub}`}>
+                세 번이면 충분해요.
+              </p>
             </div>
             <ol className={styles.steps}>
               {STEPS.map((text, index) => (
@@ -201,7 +203,7 @@ export function MaybeTomorrowLanding() {
         >
           <div className={styles.sectionHead}>
             <h2 className={styles.sectionTitle}>한눈에 보는 내일할까</h2>
-            <p className={styles.sectionSub}>
+            <p className={`type-body ${styles.sectionSub}`}>
               오늘도, 내일도, 함께하는 일까지.
             </p>
           </div>
@@ -227,7 +229,9 @@ export function MaybeTomorrowLanding() {
           <div className={styles.sectionInner}>
             <div className={styles.sectionHead}>
               <h2 className={styles.sectionTitle}>핵심 기능</h2>
-              <p className={styles.sectionSub}>부담은 덜고, 가벼움은 더하고.</p>
+              <p className={`type-body ${styles.sectionSub}`}>
+                부담은 덜고, 가벼움은 더하고.
+              </p>
             </div>
             <div className={styles.featureGrid}>
               {FEATURES.map((feature) => (
@@ -236,7 +240,9 @@ export function MaybeTomorrowLanding() {
                     {feature.icon}
                   </div>
                   <h3 className={styles.featureName}>{feature.name}</h3>
-                  <p className={styles.featureDesc}>{feature.desc}</p>
+                  <p className={`type-body-sm ${styles.featureDesc}`}>
+                    {feature.desc}
+                  </p>
                 </article>
               ))}
             </div>
@@ -269,7 +275,7 @@ export function MaybeTomorrowLanding() {
                   </li>
                 ))}
               </ul>
-              <p className={styles.splitNote}>
+              <p className={`type-body-sm ${styles.splitNote}`}>
                 집안일 분담부터 스터디, 사이드 프로젝트까지. 함께 미루고 함께
                 해내세요.
               </p>
@@ -303,7 +309,7 @@ export function MaybeTomorrowLanding() {
                   </li>
                 ))}
               </ul>
-              <p className={styles.splitNote}>
+              <p className={`type-body-sm ${styles.splitNote}`}>
                 큰 계획도 부담 없이. 떠오른 일을 프로젝트로 묶어 차근차근.
               </p>
             </div>

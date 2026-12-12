@@ -7,13 +7,10 @@ export function PortfolioCta() {
   return (
     <section aria-labelledby="portfolio-cta-title" className={sectionClass}>
       <div className="rounded-2xl bg-[#f2f4f6] p-10 text-center text-[#191f28] sm:p-14">
-        <h2
-          id="portfolio-cta-title"
-          className="text-2xl font-semibold tracking-tight sm:text-3xl"
-        >
+        <h2 id="portfolio-cta-title" className="type-heading-2">
           아이디어를 실제 서비스로
         </h2>
-        <p className="mx-auto mt-3 max-w-lg text-sm text-[#4e5968] sm:text-base">
+        <p className="mx-auto mt-3 max-w-lg type-body-sm text-[#4e5968]">
           기획부터 개발·배포·운영까지.
           <br />
           개발자 정지혁이 만들어가는 서비스와 코드를 GitHub에서 확인해 보세요.
@@ -23,7 +20,7 @@ export function PortfolioCta() {
             href={profile.githubUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className={`${blueCtaClass} gap-2.5 px-7 py-3 text-sm`}
+            className={`${blueCtaClass} gap-2.5 px-7 py-3`}
           >
             <Image
               src="/images/github.svg"

@@ -250,3 +250,28 @@ test('포트폴리오 외 경로에 홈의 메타데이터와 탐색 UI가 상�
     0
   );
 });
+
+test('모바일과 데스크톱에서 프로젝트 제목과 본문의 크기 차이를 유지한다', async ({
+  page
+}) => {
+  await page.goto('/');
+  const project = page.locator('#project-imgobot');
+  for (const width of [320, 390, 1440]) {
+    await page.setViewportSize({ width, height: 850 });
+    const [title, label, body] = await project.evaluate((article) =>
+      ['h3', 'h4', ':scope > p'].map((selector) =>
+        parseFloat(getComputedStyle(article.querySelector(selector)!).fontSize)
+      )
+    );
+    expect(title).toBeGreaterThan(label);
+    expect(label).toBeGreaterThan(body);
+    expect(body).toBe(width < 768 ? 16 : 17);
+    expect(
+      await page.evaluate(() => document.documentElement.scrollWidth)
+    ).toBeLessThanOrEqual(width);
+  }
+  await expect(page.locator('#introduction strong').first()).toHaveCSS(
+    'font-weight',
+    '700'
+  );
+});

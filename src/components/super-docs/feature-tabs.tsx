@@ -62,7 +62,7 @@ export function FeatureTabs() {
               <h3 className="text-xl sm:text-2xl text-neutral-300 leading-relaxed">
                 {format.title}
               </h3>
-              <p className="mt-3 text-sm sm:text-base text-neutral-400 leading-relaxed">
+              <p className="mt-3 type-body-sm text-neutral-400">
                 {format.description}
               </p>
             </div>

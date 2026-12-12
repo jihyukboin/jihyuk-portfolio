@@ -49,10 +49,8 @@ export function CredentialSection({
               />
             )}
             <h3 className={cardTitleClass}>{item.name}</h3>
-            <p className="mt-2 text-[0.9375rem] text-[#596575] [font-weight:600]">
-              {item.issuer}
-            </p>
-            <dl className="mt-auto grid gap-4 pt-8 text-[0.9375rem] leading-[1.6] tracking-[-0.02em] sm:text-base">
+            <p className="mt-2 type-label text-[#596575]">{item.issuer}</p>
+            <dl className="mt-auto grid gap-4 pt-8 type-body-sm">
               {item.result && (
                 <CredentialField label="등급 및 점수">
                   {item.result}
@@ -81,10 +79,8 @@ function CredentialField({
 }) {
   return (
     <div>
-      <dt className="text-sm text-[#596575] [font-weight:650]">{label}</dt>
-      <dd className="mt-1 break-all text-[#333d4b] [font-weight:650]">
-        {children}
-      </dd>
+      <dt className="type-label text-[#596575]">{label}</dt>
+      <dd className="mt-1 break-all text-[#333d4b] font-medium">{children}</dd>
     </div>
   );
 }

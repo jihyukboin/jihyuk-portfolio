@@ -17,7 +17,7 @@ export function PortfolioHeader() {
                 href={siteOwner.githubUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className={`${blueCtaClass} w-full px-2 py-2.5 text-sm leading-5`}
+                className={`${blueCtaClass} w-full px-2 py-2.5`}
               >
                 GitHub
               </a>
@@ -27,7 +27,7 @@ export function PortfolioHeader() {
                 <Link
                   key={item.href}
                   href={item.href}
-                  className="flex w-full items-center border-b border-[#e5e8eb] py-3.5 text-left text-[0.9375rem] font-semibold leading-5 no-underline transition-colors hover:bg-[#f9fafb] focus-visible:bg-[#f9fafb] focus-visible:outline-none"
+                  className="flex w-full items-center border-b border-[#e5e8eb] py-3.5 text-left type-body-sm font-semibold no-underline transition-colors hover:bg-[#f9fafb] focus-visible:bg-[#f9fafb] focus-visible:outline-none"
                 >
                   {item.label}
                 </Link>
