@@ -12,7 +12,7 @@ test('API의 회원 수를 반환한다 (0명 포함)', async (t) => {
   }
 });
 
-test('실패하거나 잘못된 응답이면 3,430명을 반환한다', async (t) => {
+test('실패하거나 잘못된 응답이면 3,800명을 반환한다', async (t) => {
   const responses = [
     () => {
       throw new Error('Network error');
@@ -31,7 +31,7 @@ test('실패하거나 잘못된 응답이면 3,430명을 반환한다', async (t
   ];
   for (const response of responses) {
     t.mock.method(globalThis, 'fetch', async () => response());
-    assert.equal(await getImgobotUserCount(), 3430);
+    assert.equal(await getImgobotUserCount(), 3800);
     t.mock.restoreAll();
   }
 });

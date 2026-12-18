@@ -39,5 +39,5 @@ This block is written and re-added by `next dev` — verify at `node_modules/nex
 
 ## Public information
 
-- Keep `public/llms.txt` up to date when portfolio profile, education, projects, skills, credentials, links, or other information it covers changes. Check it against the current content and use the public site URL.
+- Keep `src/app/llms.txt/route.ts` up to date when portfolio profile, education, projects, skills, credentials, links, or other information it covers changes. Check it against the current content and use the public site URL.
 - Update `README.md` when changes affect its documented setup, commands, structure, behavior, or deployment; check affected instructions and paths against the current project.

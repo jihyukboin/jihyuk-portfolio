@@ -1,6 +1,12 @@
-# 정지혁 (Jihyuk Jung) - 풀스택 개발자 포트폴리오
+import { getPortfolioContent } from '@/lib/portfolio';
 
-> 풀스택 개발자 정지혁의 포트폴리오입니다. 웹·모바일·백엔드·Cloud를 연결해 실제 사용자가 있는 서비스를 만듭니다. 누적 사용자 3천 명 이상의 학습 플랫폼 임고봇 등 직접 기획·개발·운영한 서비스를 소개합니다.
+export async function GET() {
+  const { portfolioDescription, cumulativeUsersText, projects } =
+    await getPortfolioContent();
+  return new Response(
+    `# 정지혁 (Jihyuk Jung) - 풀스택 개발자 포트폴리오
+
+> ${portfolioDescription}
 
 ## 프로필
 
@@ -12,13 +18,13 @@
 - 이메일: jihyukboin@gmail.com
 - GitHub: https://github.com/jihyukboin
 - 포트폴리오: https://jihyuk.tech
-- 대표 성과: 학습 플랫폼 임고봇 누적 사용자 3,430명
+- 대표 성과: 학습 플랫폼 임고봇 누적 사용자 ${cumulativeUsersText}
 
 ## 프로젝트
 
 ### 임고봇 (2024.08)
 
-교사 임용시험 수험생의 학습 효율을 극대화하기 위해 기획 및 개발된 에듀테크 플랫폼입니다. 현재 누적 3,430명의 사용자가 이용중입니다.
+${projects.find((project) => project.id === 'imgobot')!.description}
 
 - 역할: 서비스 기획, 웹·iOS/Android 앱·백엔드 개발, 클라우드 인프라 구축 및 운영
 - 사용 기술: Next.js, TypeScript, React Native (Expo), Better Auth, MySQL, AWS (S3·CloudFront·SES), Upstage AI, OpenAI API, Playwright
@@ -153,3 +159,7 @@ Mac에서 HWP·HWPX·DOCX 문서, XLSX 스프레드시트, PPTX 프레젠테이�
 ## 어학
 
 - TOEIC Speaking Test: Intermediate High (140점) (ETS, 2026.09.14 응시)
+`,
+    { headers: { 'Content-Type': 'text/plain; charset=utf-8' } }
+  );
+}

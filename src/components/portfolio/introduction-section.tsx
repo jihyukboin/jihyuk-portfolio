@@ -1,6 +1,7 @@
-import { cumulativeUsersText, profile } from '@/lib/portfolio';
+import { getPortfolioContent, profile } from '@/lib/portfolio';
 
-export function IntroductionSection() {
+export async function IntroductionSection() {
+  const { cumulativeUsersText } = await getPortfolioContent();
   return (
     // scroll-mt를 article 상단 패딩(pt-[clamp(40px,6vw,64px)])과 맞춰 "/#introduction" 이동 시 페이지 맨 위로 스크롤되게 한다.
     <header id="introduction" className="scroll-mt-[clamp(40px,6vw,64px)]">

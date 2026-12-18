@@ -252,7 +252,7 @@ export function askChat(visitorId: string, input: QuestionInput) {
           eq(conversations.day, day)
         )
       );
-    const modelInput = responseInput(
+    const modelInput = await responseInput(
       input.question,
       conversation.lastResponseId
     );
