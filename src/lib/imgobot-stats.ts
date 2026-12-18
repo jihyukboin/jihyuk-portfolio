@@ -1,6 +1,6 @@
 import 'server-only';
 
-export const defaultImgobotUserCount = 3430;
+const defaultImgobotUserCount = 3800;
 
 export async function getImgobotUserCount(): Promise<number> {
   try {

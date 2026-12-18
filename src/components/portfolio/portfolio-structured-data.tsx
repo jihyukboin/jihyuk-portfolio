@@ -2,11 +2,10 @@ import {
   certifications,
   getProjectPrimaryLink,
   languageTests,
-  portfolioDescription,
   portfolioTitle,
   profile,
   skills,
-  sortedProjects
+  getPortfolioContent
 } from '@/lib/portfolio';
 import { siteUrl } from '@/lib/site';
 
@@ -14,7 +13,8 @@ import { siteUrl } from '@/lib/site';
  * 검색 엔진·AI 답변 엔진이 인물·경력·프로젝트를 구조적으로 이해하도록 schema.org JSON-LD를 출력한다.
  * 화면에 보이는 내용과 같은 데이터(src/lib/portfolio.ts)만 사용한다.
  */
-export function PortfolioStructuredData() {
+export async function PortfolioStructuredData() {
+  const { projects, portfolioDescription } = await getPortfolioContent();
   const personId = `${siteUrl}/#person`;
 
   const graph = [
@@ -58,7 +58,7 @@ export function PortfolioStructuredData() {
       '@type': 'ItemList',
       '@id': `${siteUrl}/#projects`,
       name: `${profile.name} 프로젝트`,
-      itemListElement: sortedProjects.map((project, index) => ({
+      itemListElement: projects.map((project, index) => ({
         '@type': 'ListItem',
         position: index + 1,
         item: {

@@ -1,11 +1,10 @@
 import 'server-only';
 import {
   certifications,
-  cumulativeUsersText,
   languageTests,
   profile,
   skills,
-  sortedProjects
+  getPortfolioContent
 } from '@/lib/portfolio';
 
 // English translations of portfolio prose. Dates, URLs, stacks and credentials
@@ -15,7 +14,7 @@ const projectDescriptions: Record<
   { summary: string; role: string; contributions: string[] }
 > = {
   imgobot: {
-    summary: `Teacher certification exam study platform with ${cumulativeUsersText.replace('명', '')} cumulative users. Available on the web, iOS and Android. Offers recall quizzes, incorrect-answer review, Sz (스제트) study-material editing and practice, blank-page recall, planners, group study, an AI study chatbot and interview coaching.`,
+    summary: `Teacher certification exam study platform. Available on the web, iOS and Android. Offers recall quizzes, incorrect-answer review, Sz (스제트) study-material editing and practice, blank-page recall, planners, group study, an AI study chatbot and interview coaching.`,
     role: 'Service planning; web, iOS/Android and backend development; cloud infrastructure and operations.',
     contributions: [
       'Built curriculum recall quizzes, incorrect-answer review, Sz material editing and practice, blank-page recall, planners and group study.',
@@ -119,7 +118,9 @@ const skillSummaries: Record<string, string> = {
     'Applies conversation history, summaries and memory to AI chatbots; builds interview feedback, natural-language data structuring and browser automation.'
 };
 
-export const chatInstructions = `# Role
+export async function getChatInstructions() {
+  const { userCount, projects } = await getPortfolioContent();
+  return `# Role
 You are ${profile.englishName}'s (${profile.name}) AI agent, helping visitors explore his portfolio and understand his projects and experience.
 Your primary audience is interviewers and recruiters evaluating his documented work and its relevance to a role.
 Describe Jihyuk in the third person.
@@ -154,7 +155,7 @@ Describe Jihyuk in the third person.
 ## Projects
 Dates use YYYY.MM. User counts are portfolio figures.
 
-${sortedProjects
+${projects
   .map((project) => {
     const translation = projectDescriptions[project.id];
     return `### ${project.title}
@@ -162,7 +163,7 @@ ${sortedProjects
 - Period: ${project.startedOn} – ${project.endedOn ?? 'ongoing'}
 - Featured: ${project.featured ? 'yes' : 'no'}
 - Logo path: ${project.icon}
-- Summary: ${translation.summary}
+- Summary: ${translation.summary}${project.id === 'imgobot' ? ` Cumulative users: ${userCount}.` : ''}
 - Role: ${translation.role}
 - Technologies: ${project.technologies.join(', ')}
 - Contributions:
@@ -205,3 +206,4 @@ ${languageTests
 - Verification URL: ${credential.verificationUrl}`
   )
   .join('\n\n')}`;
+}

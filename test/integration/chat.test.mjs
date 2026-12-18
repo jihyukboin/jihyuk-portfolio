@@ -246,6 +246,7 @@ test('같은 날의 맥락·대화 복원·방문자 격리·실제 토큰 정�
   assert.equal(generated[1].previous_response_id, 'resp_test_1');
   assert.equal(generated[1].model, 'gpt-5.6-luna');
   assert.equal(generated[1].max_output_tokens, 10_000);
+  assert.match(generated[1].instructions, /Cumulative users: [\d,]+\./);
   assert.equal(generated[1].instructions, counted[1].instructions);
   assert.equal(
     counted[1].previous_response_id,

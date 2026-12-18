@@ -8,7 +8,7 @@ import { SkillsSection } from '@/components/portfolio/skills-section';
 import { PortfolioStructuredData } from '@/components/portfolio/portfolio-structured-data';
 import { PortfolioCta } from '@/components/portfolio/portfolio-cta';
 import {
-  portfolioDescription,
+  getPortfolioContent,
   portfolioOpenGraphImage,
   portfolioTitle,
   profile,
@@ -16,37 +16,40 @@ import {
 } from '@/lib/portfolio';
 import { siteName } from '@/lib/site';
 
-export const metadata: Metadata = {
-  title: { absolute: '정지혁 포트폴리오' },
-  description: portfolioDescription,
-  keywords: [
-    profile.name,
-    profile.englishName,
-    profile.jobTitle,
-    '개발자 포트폴리오',
-    '임고봇',
-    ...skills.flatMap((group) => group.items)
-  ],
-  alternates: { canonical: '/' },
-  openGraph: {
-    type: 'profile',
-    locale: 'ko_KR',
-    url: '/',
-    siteName,
-    title: portfolioTitle,
+export async function generateMetadata(): Promise<Metadata> {
+  const { portfolioDescription } = await getPortfolioContent();
+  return {
+    title: { absolute: '정지혁 포트폴리오' },
     description: portfolioDescription,
-    images: [portfolioOpenGraphImage],
-    firstName: '지혁',
-    lastName: '정',
-    username: 'jihyukboin'
-  },
-  twitter: {
-    card: 'summary_large_image',
-    title: portfolioTitle,
-    description: portfolioDescription,
-    images: [portfolioOpenGraphImage]
-  }
-};
+    keywords: [
+      profile.name,
+      profile.englishName,
+      profile.jobTitle,
+      '개발자 포트폴리오',
+      '임고봇',
+      ...skills.flatMap((group) => group.items)
+    ],
+    alternates: { canonical: '/' },
+    openGraph: {
+      type: 'profile',
+      locale: 'ko_KR',
+      url: '/',
+      siteName,
+      title: portfolioTitle,
+      description: portfolioDescription,
+      images: [portfolioOpenGraphImage],
+      firstName: '지혁',
+      lastName: '정',
+      username: 'jihyukboin'
+    },
+    twitter: {
+      card: 'summary_large_image',
+      title: portfolioTitle,
+      description: portfolioDescription,
+      images: [portfolioOpenGraphImage]
+    }
+  };
+}
 
 // 섹션 순서를 바꾸면 components/portfolio/navigation.ts의 메뉴 순서도 함께 바꾼다.
 export default function PortfolioPage() {

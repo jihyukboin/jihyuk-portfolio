@@ -1,6 +1,7 @@
 import 'server-only';
 import { siteOwner } from '@/lib/site';
-import { defaultImgobotUserCount } from '@/lib/imgobot-stats';
+import { cache } from 'react';
+import { getImgobotUserCount } from '@/lib/imgobot-stats';
 
 // 포트폴리오 화면·메타데이터·구조화 데이터(JSON-LD)의 콘텐츠 원본.
 
@@ -55,16 +56,14 @@ export type Project = {
   title: string;
 };
 
-export const cumulativeUsersText = `${defaultImgobotUserCount.toLocaleString('ko-KR')}명`;
-
-export const projects: Project[] = [
+const projects: Project[] = [
   {
     id: 'imgobot',
     legacyAnchorId: 'project-1',
     title: '임고봇',
     featured: true,
     icon: '/images/project-icons/imgobot.7987c920.webp',
-    description: `교사 임용시험 수험생의 학습 효율을 극대화하기 위해 기획 및 개발된 에듀테크 플랫폼입니다. 현재 누적 ${cumulativeUsersText}의 사용자가 이용중입니다.`,
+    description: `교사 임용시험 수험생의 학습 효율을 극대화하기 위해 기획 및 개발된 에듀테크 플랫폼입니다.`,
     links: [
       { label: '웹 서비스', href: 'https://imgobot.com', icon: 'web' },
       {
@@ -430,7 +429,6 @@ export const languageTests: Credential[] = [
 ];
 
 export const portfolioTitle = `${profile.name} | ${profile.jobTitle} 포트폴리오`;
-export const portfolioDescription = `${profile.jobTitle} ${profile.name}의 포트폴리오입니다. ${profile.headline} 누적 사용자 3천 명 이상의 학습 플랫폼 임고봇 등 직접 기획·개발·운영한 서비스를 소개합니다.`;
 
 export const portfolioOpenGraphImage = {
   url: '/images/portfolio-opengraph.png',
@@ -441,9 +439,24 @@ export const portfolioOpenGraphImage = {
 };
 
 // 시작일 오름차순으로 정렬한다.
-export const sortedProjects = [...projects].sort((a, b) =>
+const sortedProjects = [...projects].sort((a, b) =>
   a.startedOn.localeCompare(b.startedOn)
 );
+
+export const getPortfolioContent = cache(async () => {
+  const userCount = (await getImgobotUserCount()).toLocaleString('ko-KR');
+  const cumulativeUsersText = `${userCount}명`;
+  const portfolioDescription = `${profile.jobTitle} ${profile.name}의 포트폴리오입니다. ${profile.headline} 누적 사용자 ${cumulativeUsersText}의 학습 플랫폼 임고봇 등 직접 기획·개발·운영한 서비스를 소개합니다.`;
+  const projects = sortedProjects.map((project) =>
+    project.id === 'imgobot'
+      ? {
+          ...project,
+          description: `${project.description} 현재 누적 ${cumulativeUsersText}의 사용자가 이용중입니다.`
+        }
+      : project
+  );
+  return { userCount, cumulativeUsersText, portfolioDescription, projects };
+});
 
 export function getProjectAnchorId(project: Pick<Project, 'id'>) {
   return `project-${project.id}`;

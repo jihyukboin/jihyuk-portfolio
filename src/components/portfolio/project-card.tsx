@@ -3,12 +3,7 @@ import { Globe } from 'lucide-react';
 import { ProjectStory } from './project-story';
 import { ProjectStoryMarkdown } from './project-story-markdown';
 import { getProjectStory } from '@/content/projects';
-import {
-  cumulativeUsersText,
-  formatProjectPeriod,
-  type Project
-} from '@/lib/portfolio';
-import { getImgobotUserCount } from '@/lib/imgobot-stats';
+import { formatProjectPeriod, type Project } from '@/lib/portfolio';
 import {
   bulletListClass,
   cardClass,
@@ -23,13 +18,6 @@ export async function ProjectCard({
   id: string;
   project: Project;
 }) {
-  const description =
-    project.id === 'imgobot'
-      ? project.description.replace(
-          cumulativeUsersText,
-          `${(await getImgobotUserCount()).toLocaleString('ko-KR')}명`
-        )
-      : project.description;
   const headingId = `${id}-title`;
   const story = await getProjectStory(project.id);
   const platformLinks = (['web', 'appStore', 'googlePlay'] as const).flatMap(
@@ -123,7 +111,9 @@ export async function ProjectCard({
         </div>
       </div>
       <h4 className={projectLabelClass}>개요</h4>
-      <p className={`${cardClass} px-5 py-4 sm:px-6 sm:py-5`}>{description}</p>
+      <p className={`${cardClass} px-5 py-4 sm:px-6 sm:py-5`}>
+        {project.description}
+      </p>
 
       <h4 className={projectLabelClass}>역할</h4>
       <p className={`${cardClass} px-5 py-4 sm:px-6 sm:py-5`}>{project.role}</p>

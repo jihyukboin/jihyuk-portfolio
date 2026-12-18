@@ -1,7 +1,7 @@
 import 'server-only';
 import OpenAI from 'openai';
 import { CHAT_MODEL, MAX_OUTPUT_TOKENS } from './contracts';
-import { chatInstructions } from './prompt';
+import { getChatInstructions } from './prompt';
 
 function getClient() {
   if (!process.env.OPENAI_API_KEY?.trim()) {
@@ -11,14 +11,14 @@ function getClient() {
   return new OpenAI({ maxRetries: 0, timeout: 90_000 });
 }
 
-export function responseInput(
+export async function responseInput(
   question: string,
   previousResponseId: string | null
 ) {
   return {
     model: CHAT_MODEL,
     // previous_response_id는 instructions를 상속하지 않으므로 매번 전달합니다.
-    instructions: chatInstructions,
+    instructions: await getChatInstructions(),
     input: question,
     previous_response_id: previousResponseId,
     reasoning: { effort: 'none' as const }
@@ -26,7 +26,7 @@ export function responseInput(
 }
 
 export async function countInputTokens(
-  input: ReturnType<typeof responseInput>
+  input: Awaited<ReturnType<typeof responseInput>>
 ) {
   const result = await getClient().responses.inputTokens.count(input, {
     timeout: 15_000
@@ -37,7 +37,9 @@ export async function countInputTokens(
   return result.input_tokens;
 }
 
-export function createResponse(input: ReturnType<typeof responseInput>) {
+export function createResponse(
+  input: Awaited<ReturnType<typeof responseInput>>
+) {
   return getClient().responses.create({
     ...input,
     max_output_tokens: MAX_OUTPUT_TOKENS,

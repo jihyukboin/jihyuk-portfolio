@@ -39,7 +39,20 @@ test('홈의 메타데이터와 공개 정보 경로가 유지된다', async ({
   expect(llms.ok()).toBeTruthy();
   expect(llms.headers()['content-type']).toContain('text/plain');
   const llmsText = await llms.text();
-  expect(llmsText).toContain('임고봇');
+  const count = (await page.locator('#introduction').innerText()).match(
+    /누적 사용자 ([0-9,]+명)/
+  )?.[1];
+  expect(count).toBeTruthy();
+  await expect(page.locator('#project-imgobot')).toContainText(`누적 ${count}`);
+  await expect(page.locator('meta[name="description"]')).toHaveAttribute(
+    'content',
+    new RegExp(`누적 사용자 ${count}`)
+  );
+  expect(
+    await page.locator('script[type="application/ld+json"]').allTextContents()
+  ).toEqual(expect.arrayContaining([expect.stringContaining(`누적 ${count}`)]));
+  expect(llmsText).toContain(`임고봇 누적 사용자 ${count}`);
+  expect(llmsText).toContain(`현재 누적 ${count}`);
   expect(llmsText).toContain('https://jihyuk.tech');
   expect(llmsText).not.toContain('localhost');
 });
