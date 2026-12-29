@@ -10,14 +10,16 @@ export const profile = {
   jobTitle: '풀스택 개발자',
   headline:
     '웹·모바일·백엔드·Cloud를 연결해 실제 사용자가 있는 서비스를 만듭니다.',
+  experience: {
+    company: '가비아',
+    role: '클라우드 서비스기획',
+    startedOn: '2027.01.05',
+    endLabel: '진행예정'
+  },
   education: [
-    { name: '안양고등학교', detail: '(졸업)', emoji: '🏫' },
-    { name: '가톨릭대학교', detail: '컴퓨터정보공학부 (졸업)', emoji: '🏫' },
-    {
-      name: '삼성 청년 SW·AI 아카데미 - SSAFY',
-      detail: '16기 (교육 중)',
-      image: '/images/ssafy-logo.webp'
-    }
+    { name: '삼성 청년 SW·AI 아카데미', detail: 'SSAFY 16기', status: null },
+    { name: '가톨릭대학교', detail: '컴퓨터정보공학부', status: '졸업' },
+    { name: '안양고등학교', detail: null, status: '졸업' }
   ]
 } as const;
 

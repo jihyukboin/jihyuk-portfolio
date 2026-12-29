@@ -4,7 +4,8 @@ export const siteOwner = {
   image: '/images/jihyuk.webp',
   englishName: 'Jihyuk Jung',
   email: 'jihyukboin@gmail.com',
-  githubUrl: 'https://github.com/jihyukboin'
+  githubUrl: 'https://github.com/jihyukboin',
+  linkedinUrl: 'https://www.linkedin.com/in/jihyukboin'
 } as const;
 
 // 배포 환경에서는 GitHub Actions가 NEXT_PUBLIC_SITE_URL을 주입한다. 로컬 개발 시에는 dev 서버 주소를 쓴다.

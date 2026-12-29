@@ -148,9 +148,13 @@ Describe Jihyuk in the third person.
 - Role: Full-stack developer.
 - Focus: Builds services with real users by connecting web, mobile, backend and cloud technologies.
 - Education: Graduated from The Catholic University of Korea (가톨릭대학교), Computer and Information Engineering (컴퓨터정보공학).
-- Training: Samsung Software & AI Academy for Youth (SSAFY), cohort 16; currently enrolled.
+- Training: Samsung Software & AI Academy for Youth (SSAFY), cohort 16.
 - Email: ${profile.email}
 - GitHub: ${profile.githubUrl}
+- LinkedIn: ${profile.linkedinUrl}
+
+## Work experience
+- ${profile.experience.company} · ${profile.experience.role} (${profile.experience.startedOn} ~ ${profile.experience.endLabel})
 
 ## Projects
 Dates use YYYY.MM. User counts are portfolio figures.

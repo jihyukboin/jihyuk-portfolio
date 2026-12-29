@@ -1,4 +1,4 @@
-import { getPortfolioContent } from '@/lib/portfolio';
+import { getPortfolioContent, profile } from '@/lib/portfolio';
 
 export async function GET() {
   const { portfolioDescription, cumulativeUsersText, projects } =
@@ -12,13 +12,15 @@ export async function GET() {
 
 - 이름: 정지혁 (Jihyuk Jung)
 - 직무: 풀스택 개발자
-- 학력·교육: 안양고등학교 (졸업)
-- 학력·교육: 가톨릭대학교 컴퓨터정보공학부 (졸업)
-- 학력·교육: 삼성 청년 SW·AI 아카데미 - SSAFY 16기 (교육 중)
-- 이메일: jihyukboin@gmail.com
-- GitHub: https://github.com/jihyukboin
+- 이메일: ${profile.email}
+- GitHub: ${profile.githubUrl}
+- LinkedIn: ${profile.linkedinUrl}
 - 포트폴리오: https://jihyuk.tech
 - 대표 성과: 학습 플랫폼 임고봇 누적 사용자 ${cumulativeUsersText}
+
+## 경력
+
+- ${profile.experience.company} · ${profile.experience.role} (${profile.experience.startedOn} ~ ${profile.experience.endLabel})
 
 ## 프로젝트
 
@@ -148,6 +150,14 @@ Mac에서 HWP·HWPX·DOCX 문서, XLSX 스프레드시트, PPTX 프레젠테이�
 - Database: MySQL, PostgreSQL, Redis, SQLite, Flyway — 스키마 설계, 트랜잭션, 이력 추적, 마이그레이션 검증을 수행합니다.
 - Cloud & DevOps: AWS, OCI, Docker, Nginx, Cloudflare (R2), GitHub Actions — S3·CloudFront·SES·ECS 기반 서비스를 배포하고 운영합니다.
 - AI & Automation: OpenAI API, Upstage AI, Playwright — 대화 이력·요약·기억을 활용한 AI 챗봇, 면접 피드백, 자연어 입력 구조화, 브라우저 자동화를 서비스에 적용합니다.
+
+## 학력 및 교육
+
+${profile.education
+  .map(({ name, detail, status }) =>
+    [`- ${name}`, detail, status && `(${status})`].filter(Boolean).join(' ')
+  )
+  .join('\n')}
 
 ## 자격증
 
