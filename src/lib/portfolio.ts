@@ -29,6 +29,9 @@ type ProjectLink = {
   label: string;
 };
 
+type TechnologyCategory =
+  'Front-End' | 'Back-End' | 'Database' | 'Cloud' | 'Mobile' | 'Others';
+
 export type Project = {
   /** 정렬 순서와 무관하게 유지되는 프로젝트 식별자·앵커. */
   id: string;
@@ -51,12 +54,18 @@ export type Project = {
   role: string;
   /**
    * 사용 기술: 프로젝트의 핵심 스택만 적는다(라이브러리·개념·버전 제외, 최대 10개).
-   * 순서 규칙: 웹 클라이언트 → 모바일 → 서버 → 실시간 → DB/캐시 → 인프라·클라우드 → AI·자동화
+   * 표시 순서: Front-End → Back-End → Database → Cloud → Mobile → Others
    * 표기 규칙: React Native는 "React Native (Expo)", 클라우드 세부 서비스는 괄호 안에 "·"로 묶는다.
    */
-  technologies: string[];
+  technologies: Partial<Record<TechnologyCategory, string[]>>;
   title: string;
 };
+
+export function formatProjectTechnologies(project: Project) {
+  return Object.entries(project.technologies)
+    .map(([category, items]) => `  - ${category}: ${items.join(', ')}`)
+    .join('\n');
+}
 
 const projects: Project[] = [
   {
@@ -89,17 +98,14 @@ const projects: Project[] = [
       '웹·앱 운영: Better Auth 기반 인증·세션과 화면·API·MySQL을 연동하고 AWS 인프라에 배포',
       'Playwright로 교육청 공고와 첨부파일 수집을 자동화해 콘텐츠 확보 시간 단축'
     ],
-    technologies: [
-      'Next.js',
-      'TypeScript',
-      'React Native (Expo)',
-      'Better Auth',
-      'MySQL',
-      'AWS (S3·CloudFront·SES)',
-      'Upstage AI',
-      'OpenAI API',
-      'Playwright'
-    ]
+    technologies: {
+      'Front-End': ['Next.js', 'TypeScript'],
+      'Back-End': ['Better Auth'],
+      Database: ['MySQL'],
+      Cloud: ['AWS (S3·CloudFront·SES)'],
+      Mobile: ['React Native (Expo)'],
+      Others: ['Upstage AI', 'OpenAI API', 'Playwright']
+    }
   },
   {
     id: 'super-docs',
@@ -128,16 +134,10 @@ const projects: Project[] = [
       '저장 전 변경 사항 안내와 외부 파일 변경 감지를 적용하고, 문서 형식별 저장·재열기 및 네이티브 편집 동작 검증',
       'GitHub Actions 기반 테스트·릴리스와 macOS 코드 서명·공증·DMG 배포, Sparkle 앱 내 업데이트 구성'
     ],
-    technologies: [
-      'Swift',
-      'AppKit',
-      'WebKit',
-      'React',
-      'TypeScript',
-      'PDFKit',
-      'Sparkle',
-      'GitHub Actions'
-    ]
+    technologies: {
+      'Front-End': ['AppKit', 'WebKit', 'React', 'TypeScript'],
+      Others: ['Swift', 'PDFKit', 'Sparkle', 'GitHub Actions']
+    }
   },
   {
     id: 'rested',
@@ -157,18 +157,14 @@ const projects: Project[] = [
       'Expo Router 기반 네이티브 탭·스택과 WebView 화면을 결합하고, 네이티브 투두·날짜 선택·진행률, PKCE·SecureStore 세션, 매일 알림, AdMob·Pangle 미디에이션 및 iOS ATT 적용',
       'PostgreSQL 스키마를 Flyway로 이력 관리하고 JPA·QueryDSL·Redis 세션을 구성했으며, AWS ECS·ECR 배포와 네트워크·CPU·메모리를 제한한 OCI gVisor 코드 실행 환경 운영'
     ],
-    technologies: [
-      'Next.js',
-      'TypeScript',
-      'React Native (Expo)',
-      'Spring Boot',
-      'Yjs',
-      'PostgreSQL',
-      'Redis',
-      'AWS (ECS·ECR)',
-      'OCI',
-      'Upstage AI'
-    ]
+    technologies: {
+      'Front-End': ['Next.js', 'TypeScript'],
+      'Back-End': ['Spring Boot'],
+      Database: ['PostgreSQL', 'Redis'],
+      Cloud: ['AWS (ECS·ECR)', 'OCI'],
+      Mobile: ['React Native (Expo)'],
+      Others: ['Yjs', 'Upstage AI']
+    }
   },
   {
     id: 'fintrendbeacon',
@@ -198,7 +194,12 @@ const projects: Project[] = [
       '국내·미국 주식·암호화폐 데이터, OpenAI 이미지 인식·종목 요약, LLM 호출 이력을 운영',
       '거래·분개·호출 이력을 나눠 저장해 입력 원문과 변환 결과를 함께 추적'
     ],
-    technologies: ['React Native (Expo)', 'Next.js', 'MySQL', 'OpenAI API']
+    technologies: {
+      'Back-End': ['Next.js'],
+      Database: ['MySQL'],
+      Mobile: ['React Native (Expo)'],
+      Others: ['OpenAI API']
+    }
   },
   {
     id: 'reviewinkorea',
@@ -217,14 +218,12 @@ const projects: Project[] = [
       'canonical·hreflang·sitemap·JSON-LD를 정리해 19개 언어의 검색 노출 구조 설계',
       'Docker·Caddy·Cloudflare·R2 CDN·OCI/AWS 기반 배포 및 자동 콘텐츠 수집·번역 배치 운영'
     ],
-    technologies: [
-      'Next.js',
-      'MySQL',
-      'Docker',
-      'Cloudflare (R2)',
-      'OCI',
-      'AWS'
-    ]
+    technologies: {
+      'Front-End': ['Next.js'],
+      Database: ['MySQL'],
+      Cloud: ['Cloudflare (R2)', 'OCI', 'AWS'],
+      Others: ['Docker']
+    }
   },
   {
     id: 'maybe-tomorrow',
@@ -254,7 +253,11 @@ const projects: Project[] = [
       'App Group SQLite와 Firebase Auth 토큰 기반 백엔드 동기화 구현',
       'Outbox queue와 retry/backoff, 계정별 데이터 분리 설계'
     ],
-    technologies: ['SwiftUI', 'WidgetKit', 'SQLite', 'Firebase Auth']
+    technologies: {
+      'Back-End': ['Firebase Auth'],
+      Database: ['SQLite'],
+      Mobile: ['SwiftUI', 'WidgetKit']
+    }
   },
   {
     id: 'send',
@@ -283,7 +286,12 @@ const projects: Project[] = [
       '로그인 전 AsyncStorage와 로그인 후 JWT 기반의 상태 전환 설계',
       '이메일 인증·비밀번호 재설정, Google·Apple OAuth, 탈퇴·피드백·약관 흐름 구현'
     ],
-    technologies: ['React Native (Expo)', 'Next.js', 'MySQL', 'OCI']
+    technologies: {
+      'Back-End': ['Next.js'],
+      Database: ['MySQL'],
+      Cloud: ['OCI'],
+      Mobile: ['React Native (Expo)']
+    }
   },
   {
     id: 'trendswhat',
@@ -302,7 +310,11 @@ const projects: Project[] = [
       '잠금·트랜잭션·스키마 제약·URL 검증으로 중복 발행과 미공개 데이터 노출 방지',
       'SSR 공개 화면과 운영 자동화 워커를 분리해 책임 경계 구성'
     ],
-    technologies: ['Next.js', 'MySQL', 'Cloudflare (R2)']
+    technologies: {
+      'Front-End': ['Next.js'],
+      Database: ['MySQL'],
+      Cloud: ['Cloudflare (R2)']
+    }
   }
 ];
 

@@ -128,9 +128,17 @@ export async function ProjectCard({
       </ul>
 
       <h4 className={projectLabelClass}>기술</h4>
-      <p className={`${cardClass} px-5 py-4 sm:px-6 sm:py-5`}>
-        {project.technologies.join(' · ')}
-      </p>
+      <dl className={`${cardClass} grid gap-3 px-5 py-4 sm:px-6 sm:py-5`}>
+        {Object.entries(project.technologies).map(([category, items]) => (
+          <div
+            key={category}
+            className="grid gap-0.5 sm:grid-cols-[7rem_1fr] sm:items-baseline sm:gap-4"
+          >
+            <dt className="type-label text-[#4e5968]">{category}</dt>
+            <dd>{items.join(' · ')}</dd>
+          </div>
+        ))}
+      </dl>
 
       {story && (
         <ProjectStory id={id} title={project.title}>

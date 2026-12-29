@@ -1,6 +1,7 @@
 import 'server-only';
 import {
   certifications,
+  formatProjectTechnologies,
   languageTests,
   profile,
   skills,
@@ -169,7 +170,8 @@ ${projects
 - Logo path: ${project.icon}
 - Summary: ${translation.summary}${project.id === 'imgobot' ? ` Cumulative users: ${userCount}.` : ''}
 - Role: ${translation.role}
-- Technologies: ${project.technologies.join(', ')}
+- Technologies:
+${formatProjectTechnologies(project)}
 - Contributions:
 ${translation.contributions.map((item) => `  - ${item}`).join('\n')}
 - Links:

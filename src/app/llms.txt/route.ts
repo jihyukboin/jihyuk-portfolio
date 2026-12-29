@@ -1,8 +1,14 @@
-import { getPortfolioContent, profile } from '@/lib/portfolio';
+import {
+  formatProjectTechnologies,
+  getPortfolioContent,
+  profile
+} from '@/lib/portfolio';
 
 export async function GET() {
   const { portfolioDescription, cumulativeUsersText, projects } =
     await getPortfolioContent();
+  const technologies = (id: string) =>
+    formatProjectTechnologies(projects.find((project) => project.id === id)!);
   return new Response(
     `# 정지혁 (Jihyuk Jung) - 풀스택 개발자 포트폴리오
 
@@ -29,7 +35,8 @@ export async function GET() {
 ${projects.find((project) => project.id === 'imgobot')!.description}
 
 - 역할: 서비스 기획, 웹·iOS/Android 앱·백엔드 개발, 클라우드 인프라 구축 및 운영
-- 사용 기술: Next.js, TypeScript, React Native (Expo), Better Auth, MySQL, AWS (S3·CloudFront·SES), Upstage AI, OpenAI API, Playwright
+- 사용 기술:
+${technologies('imgobot')}
 - 웹 서비스: https://imgobot.com
 - Google Play: https://play.google.com/store/apps/details?id=com.imgobot.app
 - App Store: https://apps.apple.com/kr/app/%EC%9E%84%EA%B3%A0%EB%B4%87-%EC%B4%88%EB%93%B1-%EC%A4%91%EB%93%B1-%ED%8A%B9%EC%88%98-%EC%9E%84%EC%9A%A9%EA%B3%A0%EC%8B%9C-%ED%94%8C%EB%9E%AB%ED%8F%BC/id6754582450
@@ -50,7 +57,8 @@ ${projects.find((project) => project.id === 'imgobot')!.description}
 투자 내역과 일상 지출을 한 곳에서 기록·분석하는 금융 서비스입니다. AI가 자연어 입력을 거래 기록으로 정리하되, 사용자 승인 후에만 반영되도록 설계했습니다.
 
 - 역할: iOS/Android 앱·API 서버 개발, 금융 데이터 연동, AI 기능 설계, 클라우드 운영
-- 사용 기술: React Native (Expo), Next.js, MySQL, OpenAI API
+- 사용 기술:
+${technologies('fintrendbeacon')}
 - 웹 서비스: https://finance.imgobot.com
 - Google Play: https://play.google.com/store/apps/details?id=com.imgobot.stocknote
 - App Store: https://apps.apple.com/kr/app/%EC%82%B4%EB%9E%98%EB%A7%90%EB%9E%98-%EC%A3%BC%EC%8B%9D-%EB%A7%A4%EB%A7%A4%EC%9D%BC%EC%A7%80-%EC%BB%A4%EB%AE%A4%EB%8B%88%ED%8B%B0/id6755510192
@@ -65,7 +73,8 @@ ${projects.find((project) => project.id === 'imgobot')!.description}
 Android·iOS에서 사용할 수 있는 대화형 퀴즈 메이커입니다. 사용자 생성 퀴즈의 편집·풀이·학습 이력을 제공합니다.
 
 - 역할: iOS/Android 앱·API 서버 개발, 인증·계정 시스템 구현, 배포 및 운영
-- 사용 기술: React Native (Expo), Next.js, MySQL, OCI
+- 사용 기술:
+${technologies('send')}
 - 웹 서비스: https://sendquiz.net
 - Google Play: https://play.google.com/store/apps/details?id=com.send.quiz
 - App Store: https://apps.apple.com/kr/app/%EC%83%8C%EB%93%9C-%ED%80%B4%EC%A6%88%EB%A5%BC-%EB%B3%B4%EB%82%B4%EB%8B%A4/id6758034904
@@ -79,7 +88,8 @@ Android·iOS에서 사용할 수 있는 대화형 퀴즈 메이커입니다. 사
 방한 여행자를 위한 19개 언어 여행 리뷰 플랫폼입니다. 다국어 검색 노출 구조와 콘텐츠·배포 운영 환경을 구현했습니다.
 
 - 역할: 다국어 웹 서비스 개발, 검색 엔진 최적화(SEO) 설계, 배포 인프라·콘텐츠 배치 운영
-- 사용 기술: Next.js, MySQL, Docker, Cloudflare (R2), OCI, AWS
+- 사용 기술:
+${technologies('reviewinkorea')}
 - 웹 서비스: https://reviewinkorea.com
 - 기여한 부분:
   - 검색, 댓글·대댓글, 좋아요, 여행 가이드, 지도·날씨·주변 맛집, 피드백 기능 구현
@@ -91,7 +101,8 @@ Android·iOS에서 사용할 수 있는 대화형 퀴즈 메이커입니다. 사
 Today·Tomorrow·All Tasks 흐름으로 업무를 관리하는 SwiftUI iOS 플래너입니다. 홈 화면 위젯에서 바로 완료 처리할 수 있습니다.
 
 - 역할: iOS 앱 설계·개발, 로컬 데이터·서버 동기화 구현, 위젯 개발
-- 사용 기술: SwiftUI, WidgetKit, SQLite, Firebase Auth
+- 사용 기술:
+${technologies('maybe-tomorrow')}
 - 웹 서비스: https://jihyuk.tech/maybe-tomorrow
 - App Store: https://apps.apple.com/kr/app/%EB%82%B4%EC%9D%BC%ED%95%A0%EA%B9%8C-%EA%B2%8C%EC%9C%BC%EB%A6%84%EB%B1%85%EC%9D%B4-%ED%94%8C%EB%9E%98%EB%84%88/id6777882500
 - 기여한 부분:
@@ -104,7 +115,8 @@ Today·Tomorrow·All Tasks 흐름으로 업무를 관리하는 SwiftUI iOS 플�
 Google Trends 기반 키워드 수집부터 기사 생성·이미지 변환·발행까지 자동화한 콘텐츠 서비스입니다.
 
 - 역할: 콘텐츠 자동화 파이프라인 설계·개발, 웹 서비스 개발, 스토리지·배포 운영
-- 사용 기술: Next.js, MySQL, Cloudflare (R2)
+- 사용 기술:
+${technologies('trendswhat')}
 - 웹 서비스: https://trendswhat.com
 - 기여한 부분:
   - 키워드 수집, 기사 생성, 이미지 변환, R2 업로드, MySQL 저장, sitemap 반영을 자동화
@@ -116,7 +128,8 @@ Google Trends 기반 키워드 수집부터 기사 생성·이미지 변환·발
 개발자 스터디의 일정·공동 문서·코드 작성과 실행을 한 작업공간에 연결한 협업 플랫폼입니다. 웹과 iOS·Android 앱, 백엔드와 실시간 협업 서버를 함께 설계·구현했습니다.
 
 - 역할: 서비스 기획, 웹·웹뷰·iOS/Android 앱 개발, 백엔드 API·실시간 협업 서버 개발, 클라우드 운영
-- 사용 기술: Next.js, TypeScript, React Native (Expo), Spring Boot, Yjs, PostgreSQL, Redis, AWS (ECS·ECR), OCI, Upstage AI
+- 사용 기술:
+${technologies('rested')}
 - 웹 서비스: https://쉬었음.com
 - 기여한 부분:
   - Next.js App Router에서 일반 웹과 앱 WebView를 독립 레이아웃으로 분리하고, 스터디 작업공간·커뮤니티·투두·폼 빌더·관리자 화면을 반응형으로 구현
@@ -131,7 +144,8 @@ Google Trends 기반 키워드 수집부터 기사 생성·이미지 변환·발
 Mac에서 HWP·HWPX·DOCX 문서, XLSX 스프레드시트, PPTX 프레젠테이션과 PDF·텍스트 파일을 열고 편집·저장하는 무료 오픈소스 앱입니다. 문서 작업은 오프라인으로 처리하며, Apple Silicon Mac과 macOS 14 이상을 지원합니다.
 
 - 역할: macOS 앱 기획·개발, 문서 편집 엔진 통합, 테스트 및 앱 배포·업데이트 구성
-- 사용 기술: Swift, AppKit, WebKit, React, TypeScript, PDFKit, Sparkle, GitHub Actions
+- 사용 기술:
+${technologies('super-docs')}
 - 웹사이트: https://jihyuk.tech/super-docs
 - GitHub: https://github.com/jihyukboin/super-docs
 - 다운로드: https://github.com/jihyukboin/super-docs/releases/latest

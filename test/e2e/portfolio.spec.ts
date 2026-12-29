@@ -46,6 +46,7 @@ test('홈의 메타데이터와 공개 정보 경로가 유지된다', async ({
     '가비아 · 클라우드 서비스기획 (2027.01.05 ~ 진행예정)'
   );
   expect(llmsText).toContain('SSAFY 16기');
+  expect(llmsText).toContain('Mobile: React Native (Expo)');
   expect(llmsText).not.toMatch(/교육\s*중/);
   const count = (await page.locator('#introduction').innerText()).match(
     /누적 사용자 ([0-9,]+명)/
@@ -63,6 +64,36 @@ test('홈의 메타데이터와 공개 정보 경로가 유지된다', async ({
   expect(llmsText).toContain(`현재 누적 ${count}`);
   expect(llmsText).toContain('https://jihyuk.tech');
   expect(llmsText).not.toContain('localhost');
+});
+
+test('프로젝트별 사용 기술을 해당하는 분류만 순서대로 보여준다', async ({
+  page
+}) => {
+  await page.goto('/');
+  const projects = page.locator('#projects > article');
+  await expect(projects.locator('dl')).toHaveCount(8);
+  const imgobot = page.locator('#project-imgobot dl');
+  await expect(imgobot.locator('dt')).toHaveText([
+    'Front-End',
+    'Back-End',
+    'Database',
+    'Cloud',
+    'Mobile',
+    'Others'
+  ]);
+  await expect(imgobot.locator('dd')).toHaveText([
+    'Next.js · TypeScript',
+    'Better Auth',
+    'MySQL',
+    'AWS (S3·CloudFront·SES)',
+    'React Native (Expo)',
+    'Upstage AI · OpenAI API · Playwright'
+  ]);
+  await expect(page.locator('#project-maybe-tomorrow dt')).toHaveText([
+    'Back-End',
+    'Database',
+    'Mobile'
+  ]);
 });
 
 test.describe('서버에서 제공하는 본문', () => {
