@@ -68,7 +68,7 @@ export async function PortfolioStructuredData() {
           url: getProjectPrimaryLink(project),
           dateCreated: project.startedOn.replace('.', '-'),
           creator: { '@id': personId },
-          keywords: project.technologies.join(', ')
+          keywords: Object.values(project.technologies).flat().join(', ')
         }
       }))
     }
