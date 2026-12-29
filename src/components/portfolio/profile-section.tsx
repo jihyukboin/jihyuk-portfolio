@@ -1,67 +1,56 @@
+import { ArrowUpRight } from 'lucide-react';
 import Image from 'next/image';
 import { profile } from '@/lib/portfolio';
 import { textLinkClass } from './portfolio-styles';
 
+const socialLinks = [
+  { label: 'GitHub', href: profile.githubUrl },
+  { label: 'LinkedIn', href: profile.linkedinUrl }
+];
+
 export function ProfileSection() {
   return (
     <section
-      className="mt-[clamp(56px,7vw,80px)] grid grid-cols-[minmax(220px,0.85fr)_1.55fr] items-center gap-[clamp(32px,5vw,64px)] max-md:grid-cols-1 max-md:gap-[34px]"
+      className="mt-[clamp(40px,6vw,64px)] flex items-center gap-5 sm:gap-9"
       aria-label="프로필 및 연락처"
     >
       <Image
-        className="h-auto w-[231px] rounded-[14px] border border-[#e5e8eb] shadow-[0_18px_42px_rgba(35,42,52,0.1)] max-md:w-[min(50.4vw,217px)]"
+        className="h-auto w-[clamp(72px,25vw,144px)] shrink-0 rounded-xl border border-[#e5e8eb]"
         src={profile.image}
         alt={`${profile.name} 프로필 사진`}
         width={354}
         height={472}
-        // 표시 폭은 모든 화면에서 231px 이하다.
-        sizes="231px"
+        sizes="(max-width: 576px) 25vw, 144px"
         quality={90}
         loading="eager"
       />
-      <div className="grid gap-[15px] type-body-sm md:text-lg font-medium text-[#191f28]">
-        <address className="grid gap-[15px] not-italic">
+      <div className="min-w-0 text-[#191f28]">
+        <h2 className="type-heading-2">{profile.name}</h2>
+        <p className="mt-1 text-sm text-[#596575] sm:text-base">
+          Full Stack Developer
+        </p>
+        <address className="mt-3 text-sm font-medium not-italic sm:mt-5 sm:text-base">
           <a
-            className={`${textLinkClass} inline-flex items-center gap-2`}
+            className={`${textLinkClass} block max-w-full py-1 wrap-anywhere`}
             href={`mailto:${profile.email}`}
           >
-            <span
-              className="flex h-6 w-7 shrink-0 items-center justify-center"
-              aria-hidden="true"
-            >
-              📧
-            </span>
-            <span>{profile.email}</span>
+            {profile.email}
           </a>
-          <a
-            className={`${textLinkClass} inline-flex items-center gap-2`}
-            href={profile.githubUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <span className="flex h-6 w-7 shrink-0 items-center justify-center">
-              <Image src="/images/github.svg" alt="" width={22} height={22} />
-            </span>
-            GitHub
-          </a>
+          <div className="flex flex-wrap gap-x-4 text-[#1b64da] sm:gap-x-6">
+            {socialLinks.map(({ label, href }) => (
+              <a
+                key={href}
+                className="inline-flex min-h-9 items-center gap-1 hover:underline"
+                href={href}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                {label}
+                <ArrowUpRight size={16} aria-hidden="true" />
+              </a>
+            ))}
+          </div>
         </address>
-        {profile.education.map((item) => (
-          <p key={item.name} className="flex items-center gap-2">
-            <span
-              className="flex h-6 w-7 shrink-0 items-center justify-center"
-              aria-hidden="true"
-            >
-              {'image' in item ? (
-                <Image src={item.image} alt="" width={27} height={19} />
-              ) : (
-                item.emoji
-              )}
-            </span>
-            <span>
-              {item.name} {item.detail}
-            </span>
-          </p>
-        ))}
       </div>
     </section>
   );

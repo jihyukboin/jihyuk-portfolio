@@ -1,5 +1,7 @@
 import { expect, test } from '@playwright/test';
 
+const linkedinUrl = 'https://www.linkedin.com/in/jihyukboin';
+
 test('홈의 메타데이터와 공개 정보 경로가 유지된다', async ({
   page,
   request
@@ -39,6 +41,12 @@ test('홈의 메타데이터와 공개 정보 경로가 유지된다', async ({
   expect(llms.ok()).toBeTruthy();
   expect(llms.headers()['content-type']).toContain('text/plain');
   const llmsText = await llms.text();
+  expect(llmsText).toContain(`LinkedIn: ${linkedinUrl}`);
+  expect(llmsText).toContain(
+    '가비아 · 클라우드 서비스기획 (2027.01.05 ~ 진행예정)'
+  );
+  expect(llmsText).toContain('SSAFY 16기');
+  expect(llmsText).not.toMatch(/교육\s*중/);
   const count = (await page.locator('#introduction').innerText()).match(
     /누적 사용자 ([0-9,]+명)/
   )?.[1];
@@ -66,6 +74,25 @@ test.describe('서버에서 제공하는 본문', () => {
       '정지혁'
     );
     await expect(page.locator('#projects > article')).toHaveCount(8);
+    const contacts = page.getByRole('region', { name: '프로필 및 연락처' });
+    await expect(contacts).not.toContainText('SSAFY');
+    await expect(contacts.getByRole('link')).toHaveText([
+      'jihyukboin@gmail.com',
+      'GitHub',
+      'LinkedIn'
+    ]);
+    const education = page.getByRole('region', { name: '학력 및 교육' });
+    await expect(education.getByRole('heading', { level: 3 })).toHaveText([
+      '삼성 청년 SW·AI 아카데미',
+      '가톨릭대학교',
+      '안양고등학교'
+    ]);
+    await expect(education).toContainText('SSAFY 16기');
+    await expect(education).not.toContainText(/교육\s*중/);
+    const linkedin = contacts.getByRole('link', { name: 'LinkedIn' });
+    await expect(linkedin).toBeVisible();
+    await expect(linkedin).toHaveAttribute('href', linkedinUrl);
+    await expect(linkedin).toHaveAttribute('target', '_blank');
     await expect(
       page.getByRole('heading', {
         name: '임고봇 (2024.08)',
@@ -78,9 +105,54 @@ test.describe('서버에서 제공하는 본문', () => {
     expect(
       schema['@graph'].map((item: { '@type': string }) => item['@type'])
     ).toEqual(['ProfilePage', 'Person', 'ItemList']);
+    expect(schema['@graph'][1].sameAs).toEqual(
+      expect.arrayContaining(['https://github.com/jihyukboin', linkedinUrl])
+    );
+    expect(schema['@graph'][1].alumniOf.name).toBe('가톨릭대학교');
     expect(schema['@graph'][2].itemListElement).toHaveLength(8);
   });
 });
+
+for (const width of [320, 1440]) {
+  test(`경력 메뉴에서 가비아 직무와 근무 기간을 확인할 수 있다 (${width}px)`, async ({
+    page
+  }) => {
+    await page.setViewportSize({ width, height: 900 });
+    await page.goto('/');
+    expect(
+      (await page.getByRole('heading', { level: 2 }).allTextContents()).slice(
+        0,
+        3
+      )
+    ).toEqual(['정지혁', '경력', '프로젝트']);
+    if (width === 320) {
+      await page.getByRole('button', { name: '모바일 메뉴 열기' }).click();
+    }
+    const link = page.getByRole('link', { name: '경력', exact: true });
+    expect(
+      (
+        await page.getByRole('navigation').getByRole('link').allTextContents()
+      ).slice(0, 3)
+    ).toEqual(['소개', '경력', '프로젝트']);
+    await link.click();
+    await expect(page).toHaveURL(/#experience$/);
+    const section = page.getByRole('region', { name: '경력' });
+    await expect(section).toBeInViewport();
+    await expect(
+      section.getByRole('heading', { name: '가비아' })
+    ).toBeVisible();
+    await expect(section.getByText('클라우드 서비스기획')).toBeVisible();
+    const period = section.getByText('2027.01.05 ~ 진행예정', { exact: true });
+    await expect(period).toBeVisible();
+    await expect(period.locator('time')).toHaveAttribute(
+      'datetime',
+      '2027-01-05'
+    );
+    if (width === 1440) {
+      await expect(link).toHaveAttribute('aria-current', 'location');
+    }
+  });
+}
 
 test('섹션 메뉴가 현재 위치를 추적하고 프로젝트 추가 탐색 바는 없다', async ({
   page
@@ -96,6 +168,10 @@ test('섹션 메뉴가 현재 위치를 추적하고 프로젝트 추가 탐색 
   await expect(
     navigation.getByRole('link', { name: '기술', exact: true })
   ).toHaveAttribute('aria-current', 'location');
+  const educationLink = navigation.getByRole('link', { name: '학력·교육' });
+  await educationLink.click();
+  await expect(page).toHaveURL(/#education$/);
+  await expect(educationLink).toHaveAttribute('aria-current', 'location');
   await navigation.getByRole('link', { name: '프로젝트', exact: true }).click();
   await expect(
     navigation.getByRole('link', { name: '프로젝트', exact: true })

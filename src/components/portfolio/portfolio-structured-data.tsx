@@ -37,7 +37,7 @@ export async function PortfolioStructuredData() {
       image: `${siteUrl}${profile.image}`,
       email: `mailto:${profile.email}`,
       url: siteUrl,
-      sameAs: [profile.githubUrl],
+      sameAs: [profile.githubUrl, profile.linkedinUrl],
       alumniOf: {
         '@type': 'CollegeOrUniversity',
         name: profile.education[1].name

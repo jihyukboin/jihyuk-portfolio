@@ -1,10 +1,12 @@
 import type { Metadata } from 'next';
 import { IntroductionSection } from '@/components/portfolio/introduction-section';
 import { ProfileSection } from '@/components/portfolio/profile-section';
+import { ExperienceSection } from '@/components/portfolio/experience-section';
 import { ProjectsSection } from '@/components/portfolio/projects-section';
 import { CertificationsSection } from '@/components/portfolio/certifications-section';
 import { LanguageTestsSection } from '@/components/portfolio/language-tests-section';
 import { SkillsSection } from '@/components/portfolio/skills-section';
+import { EducationSection } from '@/components/portfolio/education-section';
 import { PortfolioStructuredData } from '@/components/portfolio/portfolio-structured-data';
 import { PortfolioCta } from '@/components/portfolio/portfolio-cta';
 import {
@@ -61,9 +63,13 @@ export default function PortfolioPage() {
 
       <ProfileSection />
 
+      <ExperienceSection />
+
       <ProjectsSection />
 
       <SkillsSection />
+
+      <EducationSection />
 
       <CertificationsSection />
 

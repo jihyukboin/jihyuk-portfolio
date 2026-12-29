@@ -34,12 +34,18 @@ export function PortfolioSectionNav({
         return;
       }
 
-      const threshold =
-        getSiteHeaderHeight() + window.innerHeight * ACTIVATION_RATIO;
+      const headerHeight = getSiteHeaderHeight();
+      const activationDistance = window.innerHeight * ACTIVATION_RATIO;
+      let previousHeight = activationDistance;
       let next = 0;
       sections.forEach((section, index) => {
-        if (section && section.getBoundingClientRect().top <= threshold)
-          next = index;
+        if (!section) return;
+        const { top, height } = section.getBoundingClientRect();
+        // 짧은 경력 섹션으로 이동했을 때 다음 메뉴가 먼저 활성화되지 않도록 한다.
+        const threshold =
+          headerHeight + Math.min(activationDistance, previousHeight);
+        if (top <= threshold) next = index;
+        previousHeight = height;
       });
       setActiveIndex(next);
     };

@@ -41,9 +41,6 @@ export async function IntroductionSection() {
           <br />
           AI가 입력을 구조화하거나 결과를 생성하더라도, 사용자 승인·검증·이력
           관리가 남는 서비스 구조를 지향합니다.
-          <br />
-          현재 삼성 청년 SW·AI 아카데미(SSAFY)에서 Java·Spring 기반의 협업
-          개발을 학습하고 있습니다.
         </p>
       </div>
     </header>
