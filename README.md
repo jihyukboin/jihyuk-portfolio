@@ -43,7 +43,7 @@
 
 ### Cloud Infra
 
-Oracle Cloud Infrastructure(OCI)의 Pay As You Go 계정을 사용하고 있으며, Always Free 제공 범위 내에서 Ampere A1 기반 VM.Standard.A1.Flex 인스턴스(4 OCPU / 24GB RAM)를 운영하고 있습니다.
+Oracle Cloud Infrastructure(OCI)의 Pay As You Go 계정을 사용하고 있으며, [운영 배포 절차](ops/oci/README.md)에 따라 Ampere A1 기반 VM.Standard.A1.Flex 인스턴스(4 OCPU / 24GB RAM)를 운영하고 있습니다.
 
 해당 인스턴스에 Linux 환경을 구성하고, Docker를 활용해 여러 애플리케이션을 컨테이너 단위로 배포하고 있습니다.
 
